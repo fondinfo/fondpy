@@ -1,4 +1,4 @@
-name: Publish fondinfo.b64 to GitHub Pages
+name: Publish fondinfo.zip to GitHub Pages
 
 on:
   push:
@@ -23,10 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build fondinfo.b64
+      - name: Build fondinfo.zip
         run: |
           mkdir -p _site
-          python3 g2d_pyodide.py > _site/fondinfo.b64
+          zip -r _site/fondinfo.zip . -x '.*' '*/.*' '_*' '*/_*'
 
       - uses: actions/configure-pages@v5
 
