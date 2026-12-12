@@ -35,10 +35,14 @@ def flatten(tree) -> list:
         return []
     return flatten(tree.left) + [tree.data] + flatten(tree.right)
 
-t = None
-for v in [7, 5, 5, 9, 6, 2, 3, 11]:
-    t = insert(t, v)
-print(t)
-print(flatten(t))
-print(contains(t, 4))
-print(contains(t, 5))
+def main():
+    t = None
+    for v in [7, 5, 5, 9, 6, 2, 3, 11]:
+        t = insert(t, v)
+    print(t)
+    print(flatten(t))
+    print(contains(t, 4))
+    print(contains(t, 5))
+
+if __name__ == "__main__":
+    main()
