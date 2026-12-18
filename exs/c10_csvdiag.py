@@ -7,20 +7,21 @@
 from random import randint
 
 def read_csv(filename: str) -> tuple[list, int, int]:
-    data, rows = [], 0
+    data, cols, rows = [], 0, 0
     with open(filename) as f:
         for line in f:
+            row = [int(v) for v in line.split(",")]
+            data += row
             rows += 1
-            for v in line.split(","):
-                data.append(int(v))
-    return data, len(data) // max(rows, 1), rows
+            cols = len(row)
+    return data, cols, rows
 
 def write_csv(filename: str, data: list, cols: int, rows: int) -> None:
     with open(filename, "w") as f:
         for y in range(rows):
             for x in range(cols):
-                sep = "\n" if x == cols - 1 else ","
-                print(data[x + y * cols], end=sep, file=f)
+                end_ = "\n" if x == cols - 1 else ","
+                print(data[x + y * cols], end=end_, file=f)
 
 def main():
     write_csv("_data.csv", [randint(1, 12) for i in range(20)], 4, 5)
