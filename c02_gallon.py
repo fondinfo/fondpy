@@ -13,7 +13,7 @@ litres = float(input("Litres: "))
 
 # computations - core part of the program
 gal_usa = litres / GAL_USA_LITRES
-gal_imp = gal_usa * GAL_IMP_USA
+gal_imp = gal_usa / GAL_IMP_USA
 
 # output - visualize results
 print("American gallons", gal_usa)
