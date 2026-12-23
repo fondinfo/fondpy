@@ -8,10 +8,10 @@ from random import choice, randrange
 from actor import Actor, Arena, Point
 
 class Ball(Actor):
-    def __init__(self, pos):
+    def __init__(self, pos, dx=4, dy=4):
         self._x, self._y = pos
         self._w, self._h = 20, 20
-        self._dx, self._dy = 4, 4
+        self._dx, self._dy = dx, dy
 
     def move(self, arena: Arena):
         for other in arena.collisions():

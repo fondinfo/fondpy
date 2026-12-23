@@ -40,13 +40,13 @@ class BounceGame(Arena):
         super().__init__(size)
         w, h = size
         center = w / 2, h / 2
-        self.spawn(TurtleHero(center))
         for _ in range(nballs):
             pos = move_around(center, 150, randrange(360))
             self.spawn(Ball(pos))
         for _ in range(nghosts):
             pos = move_around(center, 150, randrange(360))
             self.spawn(Ghost(pos))
+        self.spawn(TurtleHero(center))
         self._time = time
 
     def game_over(self) -> bool:
@@ -57,7 +57,7 @@ class BounceGame(Arena):
 
     def lives(self) -> int:
         for a in self.actors():
-            if isinstance(a, Turtle):
+            if isinstance(a, TurtleHero):
                 return a.lives()
         return 0
 
