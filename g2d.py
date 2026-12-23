@@ -14,8 +14,8 @@ except:
                      "--break-system-packages"])
     import pygame as pg
 
-type Point = tuple[float, float]
-type Color = tuple[float, float, float] | tuple[float, float, float, float]
+Point = tuple[float, float]
+Color = tuple[float, float, float] | tuple[float, float, float, float]
 
 _tkmain = Tk()
 _tkmain.withdraw()  # hide the main window

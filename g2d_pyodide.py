@@ -72,8 +72,8 @@ try:
 except:
     _archive_project()
 
-type Point = tuple[float, float]
-type Color = tuple[float, float, float] | tuple[float, float, float, float]
+Point = tuple[float, float]
+Color = tuple[float, float, float] | tuple[float, float, float, float]
 
 class _NoCanvas:
     def __getattr__(self, name):
