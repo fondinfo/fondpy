@@ -27,26 +27,21 @@ class Ball:
 def console_run():
     b1 = Ball(140, 180)
     b2 = Ball(180, 140)
-
-    b1.move()
-    b2.move()
-
-    print("b1 @", b1.pos())
-    print("b2 @", b2.pos())
+    for i in range(10):
+        b1.move()
+        b2.move()
+        print(f"Step {i}: b1 @ {b1.pos()}, b2 @ {b2.pos()}")
 
 def tick():
     g2d.clear_canvas()  # BG
-    g2d.draw_image("ball.png", b1.pos())  # FG
-    g2d.draw_image("ball.png", b2.pos())  # FG
-    b1.move()
-    b2.move()
+    for b in balls:
+        g2d.draw_image("ball.png", b.pos())  # FG
+        b.move()
 
 def main():
-    global b1, b2, g2d
+    global balls, g2d
     import g2d  # Ball does not depend on g2d
-    b1 = Ball(140, 180)
-    b2 = Ball(180, 140)
-
+    balls = [Ball(40, 80), Ball(80, 40), Ball(120, 120)]
     g2d.init_canvas((ARENA_W, ARENA_H))
     g2d.main_loop(tick)
 
