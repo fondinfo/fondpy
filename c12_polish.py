@@ -5,7 +5,7 @@
 """
 
 from typing import Iterator
-from c12_expr import ops, Num, BinaryOp
+from c12_expr import Expr, ops, Num, BinaryOp
 
 def to_infix(tokens: Iterator) -> str:
     token = next(tokens)
@@ -28,7 +28,7 @@ def evaluate(tokens: Iterator) -> float:
         op = ops[token]
         return op(a, b)
 
-def parse(tokens: Iterator) -> float:
+def parse(tokens: Iterator) -> Expr:
     token = next(tokens)
 
     if token[0].isdigit():
@@ -45,7 +45,8 @@ def main():
     value = evaluate(iter(polish))
     tree = parse(iter(polish))
     print(infix, "==", value)
-
+    print(tree.infix(), "==", tree.eval({}))
     # (5 * ((3 * 2) + 4)) == 50.0
 
-main()
+if __name__ == "__main__":
+    main()
