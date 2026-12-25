@@ -4,14 +4,9 @@
 @license This software is free - https://opensource.org/license/mit
 """
 
-n = int(input("Rounds (>1)? "))  # try with 5
-
-first = float(input("First value? "))  # try with 10
-last = float(input("Last value? "))    # try with 15
-
-delta = (last - first) / (n - 1)
-print("Delta :", delta)
-
+n = int(input("n? "))
+v_first, v_last = 0, 100
+m = (v_last - v_first) / max(n - 1, 1)  # avoid div by 0
 for i in range(n):
-    v = i * delta + first
-    print("Round", i + 1, ":", v)
+    v = m * i + v_first
+    print(i, v)
