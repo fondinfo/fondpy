@@ -4,17 +4,17 @@
 @license This software is free - https://opensource.org/license/mit
 """
 
-def download(url, name):
-    try:
-        from pyodide.http import open_url  # in the playground
-        open(name, "w").write(open_url(url).read())
-    except:
-        from urllib.request import urlopen  # locally
-        open(name, "wb").write(urlopen(url).read())
-
 from os.path import isfile
 if not isfile("_movies.csv"):
-    download("https://fondinfo.github.io/data/movies.csv", "_movies.csv")
+    url = "https://fondinfo.github.io/data/movies.csv"
+    try:
+        from pyodide.http import open_url  # in the playground
+        data = open_url(url).read()
+    except ImportError:
+        from urllib.request import urlopen  # locally
+        data = urlopen(url).read().decode("utf-8")
+    with open("_movies.csv", "w", encoding="utf-8") as f:
+        f.write(data)
 
 from csv import reader
 from operator import itemgetter
@@ -40,7 +40,7 @@ with open("_movies.csv", encoding="utf-8") as f:
                 collabs[k] = collabs.get(k, 0) + 1  # collabs[k] += 1
 
         if "Star Wars" in m[TITLE]:
-            if starwars == None:
+            if starwars is None:
                 starwars = set(movie_actors)
             else:
                 starwars &= set(movie_actors)

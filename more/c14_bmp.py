@@ -4,6 +4,8 @@
 @license This software is free - https://opensource.org/license/mit
 """
 
+import sys; sys.path.append("../")
+
 def intb(data: bytes) -> int:
     return int.from_bytes(data, "little")
 
