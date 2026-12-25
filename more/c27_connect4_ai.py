@@ -5,7 +5,6 @@
 """
 
 from copy import deepcopy
-from operator import itemgetter
 from random import random
 from c27_connect4 import Connect4, gui_play
 from c27_minimax import best_move
@@ -25,13 +24,13 @@ class Connect4AI(Connect4):
         return count + random() / 2
 
     def children(self) -> list["Connect4AI"]:
-        scored = []
+        res = []
         for x in range(self._w):
             if self._get(x, 0) == 0:
                 child = deepcopy(self)
                 child.play(x, 0)
-                scored.append((self._turn * child.evaluate(), child))
-        return [c for _, c in sorted(scored, key=itemgetter(0), reverse=True)]
+                res.append(child)
+        return sorted(res, key=Connect4AI.evaluate, reverse=self._turn > 0)
 
     def play(self, x: int, y: int, command=""):
         if command == "flag":
