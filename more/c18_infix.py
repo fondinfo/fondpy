@@ -7,7 +7,7 @@
 import re
 import sys; sys.path.append("../")
 from math import isclose
-from c12_expr import Expr, BinaryOp, UnaryOp, Var, Num
+from expr import Expr, BinaryOp, UnaryOp, Var, Num
 
 class Tokenizer:
     def __init__(self, text):

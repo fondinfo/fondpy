@@ -5,7 +5,7 @@
 """
 
 from typing import Iterator
-from c12_expr import Expr, ops, Num, BinaryOp
+from expr import Expr, ops, Num, BinaryOp
 
 def to_infix(tokens: Iterator) -> str:
     token = next(tokens)
