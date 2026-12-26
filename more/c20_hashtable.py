@@ -4,21 +4,17 @@
 @license This software is free - https://opensource.org/license/mit
 """
 
-def str_hash(text: str) -> int:
-    h = 0
-    for c in text:
-        h = h * 31 + ord(c)
-    return h
-
-
 class HashTable:
     def __init__(self, size=8):
         self._buckets = [[] for _ in range(size)]
 
-    def _index(self, key) -> int:
-        return hash(key) % len(self._buckets)
+    def _index(self, key: str) -> int:
+        h = 0
+        for c in key:
+            h = (h * 31 + ord(c)) % len(self._buckets)
+        return h
 
-    def put(self, key, val):
+    def put(self, key: str, val):
         bucket = self._buckets[self._index(key)]
         for i, (k, v) in enumerate(bucket):
             if k == key:
@@ -26,7 +22,7 @@ class HashTable:
                 return
         bucket.append((key, val))
 
-    def get(self, key, default=None):
+    def get(self, key: str, default=None):
         bucket = self._buckets[self._index(key)]
         for k, v in bucket:
             if k == key:
@@ -42,7 +38,6 @@ def main():
     print("pesca ->", ht.get("pesca"))
     for i, b in enumerate(ht._buckets):
         print(f"bucket {i}: {b}")
-    print("str_hash('mela') =", str_hash("mela"))
 
 
 if __name__ == "__main__":
