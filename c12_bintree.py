@@ -3,6 +3,7 @@
 @author  Michele Tomaiuolo - https://tomamic.github.io/
 @license This software is free - https://opensource.org/license/mit
 """
+from collections import deque
 
 class TreeNode:
     def __init__(self, data, left=None, right=None):
@@ -53,6 +54,16 @@ def postorder_traversal(tree: TreeNode | None):
         postorder_traversal(tree.right)  # traverse the right subtree
         print(tree.data, end=" ")        # visit the root
 
+def bfs_traversal(tree: TreeNode | None):
+    queue = deque([tree]) if tree is not None else deque()
+    while queue:
+        node = queue.popleft()
+        print(node.data, end=" ")
+        if node.left is not None:
+            queue.append(node.left)
+        if node.right is not None:
+            queue.append(node.right)
+
 def main():
     t = None
     for v in [7, 5, 5, 9, 6, 2, 3, 11]:
@@ -64,6 +75,7 @@ def main():
     print("preorder: ", end=""); preorder_traversal(t); print()
     print("inorder:  ", end=""); inorder_traversal(t); print()
     print("postorder:", end=""); postorder_traversal(t); print()
+    print("bfs:      ", end=""); bfs_traversal(t); print()
 
 if __name__ == "__main__":
     main()
