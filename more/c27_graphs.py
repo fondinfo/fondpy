@@ -84,17 +84,17 @@ def label_propagation(adj: dict[str, list[str]],
 
 
 def main():
-    # Rete sociale non orientata (due comunità collegate da un ponte Dario-Elena)
+    # Rete sociale non orientata (due comunità collegate da un ponte Dan-Eve)
     friendships = {
-        ("Anna", "Bruno"): 1, ("Anna", "Carla"): 1, ("Anna", "Dario"): 1,
-        ("Bruno", "Carla"): 1, ("Bruno", "Dario"): 1, ("Carla", "Dario"): 1,
-        ("Dario", "Elena"): 1,  # ponte tra le due comunità
-        ("Elena", "Fabio"): 1, ("Elena", "Gaia"): 1, ("Elena", "Hugo"): 1,
-        ("Fabio", "Gaia"): 1, ("Fabio", "Hugo"): 1, ("Gaia", "Hugo"): 1,
+        ("Ann", "Bob"): 1, ("Ann", "Cam"): 1, ("Ann", "Dan"): 1,
+        ("Bob", "Cam"): 1, ("Bob", "Dan"): 1, ("Cam", "Dan"): 1,
+        ("Dan", "Eve"): 1,  # ponte tra le due comunità
+        ("Eve", "Fay"): 1, ("Eve", "Gus"): 1, ("Eve", "Joe"): 1,
+        ("Fay", "Gus"): 1, ("Fay", "Joe"): 1, ("Gus", "Joe"): 1,
     }
     adj = sparse_to_adj(friendships, directed=False)
-    print("Gradi di separazione da Anna (BFS):", bfs_distances(adj, "Anna"))
-    print("Nodi raggiungibili da Anna (DFS):", sorted(dfs_reachable(adj, "Anna")))
+    print("Gradi di separazione da Ann (BFS):", bfs_distances(adj, "Ann"))
+    print("Nodi raggiungibili da Ann (DFS):", sorted(dfs_reachable(adj, "Ann")))
 
     labels = label_propagation(adj)
     communities: dict[str, list[str]] = {}
