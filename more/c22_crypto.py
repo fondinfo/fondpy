@@ -18,16 +18,16 @@ def caesar(text: str, shift: int) -> str:
 
 
 def rsa_demo():
-    # Piccoli numeri primi (solo a scopo didattico!)
+    # Small primes (for educational purposes only!)
     p, q = 61, 53
-    n = p * q                     # modulo pubblico = 3233
+    n = p * q                     # public modulus = 3233
     phi = (p - 1) * (q - 1)       # 3120
-    e = 17                        # esponente pubblico (coprimo con phi)
-    d = pow(e, -1, phi)           # esponente privato = 2753
+    e = 17                        # public exponent (coprime with phi)
+    d = pow(e, -1, phi)           # private exponent = 2753
 
-    msg = 65                      # es. codice ASCII di 'A'
-    cipher = pow(msg, e, n)       # cifratura con chiave pubblica (e, n)
-    plain = pow(cipher, d, n)     # decifratura con chiave privata (d, n)
+    msg = 65                      # e.g., ASCII code of 'A'
+    cipher = pow(msg, e, n)       # encrypt with public key (e, n)
+    plain = pow(cipher, d, n)     # decrypt with private key (d, n)
     return (e, n), (d, n), msg, cipher, plain
 
 

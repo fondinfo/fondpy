@@ -84,11 +84,11 @@ def label_propagation(adj: dict[str, list[str]],
 
 
 def main():
-    # Rete sociale non orientata (due comunità collegate da un ponte Dan-Eve)
+    # Undirected social network (two communities connected by bridge Dan-Eve)
     friendships = {
         ("Ann", "Bob"): 1, ("Ann", "Cam"): 1, ("Ann", "Dan"): 1,
         ("Bob", "Cam"): 1, ("Bob", "Dan"): 1, ("Cam", "Dan"): 1,
-        ("Dan", "Eve"): 1,  # ponte tra le due comunità
+        ("Dan", "Eve"): 1,  # bridge between the two communities
         ("Eve", "Fay"): 1, ("Eve", "Gus"): 1, ("Eve", "Joe"): 1,
         ("Fay", "Gus"): 1, ("Fay", "Joe"): 1, ("Gus", "Joe"): 1,
     }
@@ -104,7 +104,7 @@ def main():
         communities[lbl].append(u)
     print("Comunità (Label Propagation):", [sorted(c) for c in communities.values()])
 
-    # Piccolo grafo pesato per Dijkstra
+    # Small weighted graph for Dijkstra
     roads = {
         "A": [("B", 4), ("C", 2)],
         "B": [("D", 5)],
