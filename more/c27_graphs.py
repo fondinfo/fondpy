@@ -12,8 +12,11 @@ def sparse_to_adj(edges: dict[tuple[str, str], float],
                   directed=False) -> dict[str, list[str]]:
     adj: dict[str, list[str]] = {}
     for (u, v) in edges:
-        adj.setdefault(u, []).append(v)
-        adj.setdefault(v, [])
+        if u not in adj:
+            adj[u] = []
+        if v not in adj:
+            adj[v] = []
+        adj[u].append(v)
         if not directed:
             adj[v].append(u)
     return adj
@@ -97,7 +100,9 @@ def main():
     labels = label_propagation(adj)
     communities: dict[str, list[str]] = {}
     for u, lbl in labels.items():
-        communities.setdefault(lbl, []).append(u)
+        if lbl not in communities:
+            communities[lbl] = []
+        communities[lbl].append(u)
     print("Comunità (Label Propagation):", [sorted(c) for c in communities.values()])
 
     # Piccolo grafo pesato per Dijkstra
