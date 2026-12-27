@@ -51,13 +51,12 @@ def dijkstra(adj_w: dict[str, list[tuple[str, float]]],
     heap = [(0.0, start)]
     while heap:
         d, u = heapq.heappop(heap)
-        if d > dist[u]:
-            continue
-        for v, w in adj_w[u]:
-            nd = d + w
-            if nd < dist.get(v, float("inf")):
-                dist[v] = nd
-                heapq.heappush(heap, (nd, v))
+        if d <= dist[u]:
+            for v, w in adj_w[u]:
+                nd = d + w
+                if nd < dist.get(v, float("inf")):
+                    dist[v] = nd
+                    heapq.heappush(heap, (nd, v))
     return dist
 
 
