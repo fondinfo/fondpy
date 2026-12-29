@@ -5,17 +5,27 @@
 """
 
 class Node:
-    pass
+    def size(self) -> int:
+        raise NotImplementedError("Abstract method")
 
 class Document(Node):
     def __init__(self, name: str, text: str):
         self._name = name
         self._text = text
 
+    def size(self) -> int:
+        return len(self._text)
+
 class Folder(Node):
     def __init__(self, name: str, subnodes: list[Node]):
         self._name = name
         self._subnodes = subnodes
+
+    def size(self) -> int:
+        total_size = 0
+        for n in self._subnodes:
+            total_size += n.size()
+        return total_size
 
 def main():
     prod = Document("prod.csv", "1,2,3,4")
@@ -25,6 +35,8 @@ def main():
     a1_1 = Document("a1.txt", "a different file")
     personal = Folder("Personal", [a1_1])
     desktop = Folder("Desktop", [work, personal])
+
+    print(desktop.size())
 
 if __name__ == "__main__":
     main()
