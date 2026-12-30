@@ -4,7 +4,6 @@
 @license This software is free - https://opensource.org/license/mit
 """
 
-import sys; sys.path.append("../")
 from collections.abc import Iterator
 from expr import Expr, ops, Num, BinaryOp
 

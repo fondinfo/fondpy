@@ -36,24 +36,6 @@ def flatten(tree) -> list:
         return []
     return flatten(tree.left) + [tree.data] + flatten(tree.right)
 
-def preorder_traversal(tree: TreeNode | None):
-    if tree is not None:
-        print(tree.data, end=" ")       # visit the root
-        preorder_traversal(tree.left)   # traverse the left subtree
-        preorder_traversal(tree.right)  # traverse the right subtree
-
-def inorder_traversal(tree: TreeNode | None):
-    if tree is not None:
-        inorder_traversal(tree.left)    # traverse the left subtree
-        print(tree.data, end=" ")       # visit the root
-        inorder_traversal(tree.right)   # traverse the right subtree
-
-def postorder_traversal(tree: TreeNode | None):
-    if tree is not None:
-        postorder_traversal(tree.left)   # traverse the left subtree
-        postorder_traversal(tree.right)  # traverse the right subtree
-        print(tree.data, end=" ")        # visit the root
-
 def bfs_traversal(tree: TreeNode | None):
     queue = deque([tree]) if tree is not None else deque()
     while queue:
@@ -71,11 +53,7 @@ def main():
     print(t)
     print("flatten:", flatten(t))
     print("contains 4:", contains(t, 4), "| contains 5:", contains(t, 5))
-
-    print("preorder: ", end=""); preorder_traversal(t); print()
-    print("inorder:  ", end=""); inorder_traversal(t); print()
-    print("postorder:", end=""); postorder_traversal(t); print()
-    print("bfs:      ", end=""); bfs_traversal(t); print()
+    print("bfs:    ", end=""); bfs_traversal(t); print()
 
 if __name__ == "__main__":
     main()

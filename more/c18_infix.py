@@ -5,7 +5,6 @@
 """
 
 import re
-import sys; sys.path.append("../")
 from math import isclose
 from expr import Expr, BinaryOp, UnaryOp, Var, Num
 

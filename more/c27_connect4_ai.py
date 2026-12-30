@@ -7,7 +7,7 @@
 from copy import deepcopy
 from random import random
 from c27_connect4 import Connect4, gui_play
-from c27_minimax import best_move
+from minimax import best_move
 
 class Connect4AI(Connect4):
     def is_terminal(self) -> bool:
